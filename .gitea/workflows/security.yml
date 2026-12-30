@@ -4,6 +4,7 @@
 name: Security
 
 on:
+  merge_group:
   pull_request:
     branches: [main]
 
@@ -21,3 +22,5 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: https://gitea.xetk.co.uk/xetk-shared/ci-kit/security-checks@6898394e04ec1902dd51f1967e006c1a0b5c10e7
+        with:
+          base: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
